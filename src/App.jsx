@@ -1,0 +1,42 @@
+import { useEffect, useState } from "react";
+import AltBilgi from "./components/AltBilgi";
+import SepetPaneli from "./components/SepetPaneli";
+import UstMenu from "./components/UstMenu";
+import { KATEGORILER, varyantBul } from "./data/katalog";
+import { useRota } from "./lib/rota";
+import AnaSayfa from "./pages/AnaSayfa";
+import Hakkimizda from "./pages/Hakkimizda";
+import Sepet from "./pages/Sepet";
+import UrunDetay from "./pages/UrunDetay";
+import Urunler from "./pages/Urunler";
+
+function sayfaBul(rota, arama, setArama) {
+  const bulunan = varyantBul(rota);
+  if (bulunan) return [bulunan.urun.ad, <UrunDetay key={rota} {...bulunan} />];
+  if (rota === "sepet") return ["Sepet", <Sepet />];
+  if (rota === "hakkimizda" || rota === "iletisim")
+    return ["Hakkımızda", <Hakkimizda iletisimeGit={rota === "iletisim"} />];
+  const kategori = KATEGORILER.find((k) => rota === `kategori-${k.id}`);
+  if (kategori || rota === "urunler")
+    return [kategori?.ad ?? "Tüm ürünler", <Urunler kategoriId={kategori?.id} arama={arama} setArama={setArama} />];
+  return [null, <AnaSayfa />];
+}
+
+export default function App() {
+  const rota = useRota();
+  const [arama, setArama] = useState("");
+  const [baslik, sayfa] = sayfaBul(rota, arama, setArama);
+
+  useEffect(() => {
+    document.title = baslik ? `${baslik} | KitapDekor` : "KitapDekor";
+  }, [baslik]);
+
+  return (
+    <>
+      <UstMenu rota={rota} arama={arama} setArama={setArama} />
+      <main>{sayfa}</main>
+      <AltBilgi />
+      <SepetPaneli rota={rota} />
+    </>
+  );
+}
