@@ -86,7 +86,11 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
                     width={1024}
                     height={1024}
                     className="size-full object-cover"
-                    style={{ transformOrigin: YAKIN_NOKTA[urun.sku] }}
+                    style={{
+                      transformOrigin: YAKIN_NOKTA[urun.sku],
+                      // Büyük fotoğraf inene kadar listede zaten yüklenmiş küçüğü görünür.
+                      background: `url(${gorselYolu(`${varyant.sku}-kucuk`)}) center / cover`,
+                    }}
                     initial={false}
                     animate={{ scale: gorunum === "yakin" ? 2 : 1 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
