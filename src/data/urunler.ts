@@ -1,6 +1,8 @@
+import type { Urun } from "../types";
+
 // Kaynak: isletme-taslak.xlsx (ÜRÜN BİLGİSİ ve VARYANT sayfaları)
 // Fiyatlar TL ve KDV dahildir.
-export const URUNLER = [
+export const URUNLER: Urun[] = [
   {
     "sku": "KD-KLF-01",
     "ad": "Kumaş Kitap Kılıfı",

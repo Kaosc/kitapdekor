@@ -1,4 +1,12 @@
-export default function Adet({ deger, enAz = 1, enCok, degistir, etiket }) {
+interface Props {
+  deger: number;
+  enAz?: number;
+  enCok: number;
+  degistir: (adet: number) => void;
+  etiket: string;
+}
+
+export default function Adet({ deger, enAz = 1, enCok, degistir, etiket }: Props) {
   const dugme = "grid size-11 place-items-center text-xl hover:bg-deri disabled:opacity-35 disabled:hover:bg-transparent";
   return (
     <div role="group" aria-label={etiket} className="inline-flex items-center rounded-sm border border-kestane">

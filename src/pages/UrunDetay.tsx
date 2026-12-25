@@ -6,25 +6,26 @@ import UrunKarti from "../components/UrunKarti";
 import { KATEGORILER } from "../data/katalog";
 import { KARGO, URUNLER } from "../data/urunler";
 import { useSepet } from "../lib/sepet";
+import type { Gorunum, UrunVaryanti } from "../types";
 
-const GORUNUMLER = [
+const GORUNUMLER: [Gorunum, string][] = [
   ["on", "Ürün"],
   ["kullanim", "Kullanım"],
   ["olcu", "Ölçüler"],
 ];
 
-export default function UrunDetay({ urun, varyant: ilk }) {
+export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
   const [varyant, setVaryant] = useState(ilk);
-  const [gorunum, setGorunum] = useState("on");
+  const [gorunum, setGorunum] = useState<Gorunum>("on");
   const [adet, setAdet] = useState(1);
   const { ekle, sepettekiAdet } = useSepet();
-  const kategori = KATEGORILER.find((k) => k.id === urun.kategori);
+  const kategori = KATEGORILER.find((k) => k.id === urun.kategori)!;
   const kalan = varyant.stok - sepettekiAdet(varyant.sku);
   const secilenAdet = Math.max(1, Math.min(adet, kalan));
 
-  const sec = (sira, deger) => {
+  const sec = (sira: number, deger: string) => {
     const secim = varyant.secim.with(sira, deger);
-    const yeni = urun.varyantlar.find((v) => v.secim.every((s, i) => s === secim[i]));
+    const yeni = urun.varyantlar.find((v) => v.secim.every((s, i) => s === secim[i]))!;
     setVaryant(yeni);
     setAdet(1);
     // Adres seçili varyantı gösterir; sayfa yeniden açılınca aynı seçim gelir.

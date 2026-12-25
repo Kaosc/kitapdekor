@@ -2,26 +2,36 @@ import { useState } from "react";
 import UrunKarti from "../components/UrunKarti";
 import { enUygun, KATEGORILER } from "../data/katalog";
 import { URUNLER } from "../data/urunler";
+import type { KategoriId, Urun } from "../types";
 
-const SIRALAMALAR = {
-  onerilen: { ad: "Önerilen", kiyas: null },
+interface Props {
+  kategoriId?: KategoriId;
+  arama: string;
+  setArama: (arama: string) => void;
+}
+
+type Siralama = "onerilen" | "artan" | "azalan";
+
+const SIRALAMALAR: Record<Siralama, { ad: string; kiyas?: (a: Urun, b: Urun) => number }> = {
+  onerilen: { ad: "Önerilen" },
   artan: { ad: "Fiyat: düşükten yükseğe", kiyas: (a, b) => enUygun(a).indirimli - enUygun(b).indirimli },
   azalan: { ad: "Fiyat: yüksekten düşüğe", kiyas: (a, b) => enUygun(b).indirimli - enUygun(a).indirimli },
 };
 
-const kucult = (metin) => metin.toLocaleLowerCase("tr-TR");
+const kucult = (metin: string) => metin.toLocaleLowerCase("tr-TR");
 
-export default function Urunler({ kategoriId, arama, setArama }) {
-  const [siralama, setSiralama] = useState("onerilen");
+export default function Urunler({ kategoriId, arama, setArama }: Props) {
+  const [siralama, setSiralama] = useState<Siralama>("onerilen");
   const kategori = KATEGORILER.find((k) => k.id === kategoriId);
   const kelimeler = kucult(arama).split(/\s+/).filter(Boolean);
 
   let liste = URUNLER.filter((u) => {
     if (kategori && u.kategori !== kategori.id) return false;
-    const metin = kucult([u.ad, u.sku, KATEGORILER.find((k) => k.id === u.kategori).ad, ...u.varyantlar.flatMap((v) => [v.sku, ...v.secim])].join(" "));
+    const metin = kucult([u.ad, u.sku, KATEGORILER.find((k) => k.id === u.kategori)!.ad, ...u.varyantlar.flatMap((v) => [v.sku, ...v.secim])].join(" "));
     return kelimeler.every((k) => metin.includes(k));
   });
-  if (SIRALAMALAR[siralama].kiyas) liste = [...liste].sort(SIRALAMALAR[siralama].kiyas);
+  const { kiyas } = SIRALAMALAR[siralama];
+  if (kiyas) liste = liste.toSorted(kiyas);
 
   return (
     <div className="kap mt-10">
@@ -36,7 +46,7 @@ export default function Urunler({ kategoriId, arama, setArama }) {
           Sırala
           <select
             value={siralama}
-            onChange={(e) => setSiralama(e.target.value)}
+            onChange={(e) => setSiralama(e.target.value as Siralama)}
             className="h-11 rounded-sm border border-kestane bg-raf px-3"
           >
             {Object.entries(SIRALAMALAR).map(([id, s]) => (

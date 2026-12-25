@@ -1,3 +1,4 @@
+import type { FormEvent } from "react";
 import { useSepet } from "../lib/sepet";
 import { KATEGORILER } from "../data/katalog";
 
@@ -7,10 +8,16 @@ const BAGLANTILAR = [
   ["hakkimizda", "Hakkımızda"],
 ];
 
-export default function UstMenu({ rota, arama, setArama }) {
+interface Props {
+  rota: string;
+  arama: string;
+  setArama: (arama: string) => void;
+}
+
+export default function UstMenu({ rota, arama, setArama }: Props) {
   const { adet, setAcik } = useSepet();
 
-  const ara = (e) => {
+  const ara = (e: FormEvent) => {
     e.preventDefault();
     window.location.hash = "urunler";
   };

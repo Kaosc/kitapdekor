@@ -1,8 +1,9 @@
 import Cizim from "./Cizim";
 import Fiyat from "./Fiyat";
 import { enUygun } from "../data/katalog";
+import type { Urun, Varyant } from "../types";
 
-export default function UrunKarti({ urun, vitrin = enUygun(urun) }) {
+export default function UrunKarti({ urun, vitrin = enUygun(urun) }: { urun: Urun; vitrin?: Varyant }) {
   return (
     <li className="flex flex-col">
       <a href={`#${vitrin.sku}`} className="group flex flex-1 flex-col">

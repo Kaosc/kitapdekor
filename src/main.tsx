@@ -4,7 +4,7 @@ import App from "./App";
 import { SepetProvider } from "./lib/sepet";
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <SepetProvider>
       <App />

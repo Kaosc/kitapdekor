@@ -2,13 +2,13 @@ import { useEffect, useRef } from "react";
 import { useSepet } from "../lib/sepet";
 import { BosSepet, SepetOzeti, SepetSatirlari } from "./SepetIcerik";
 
-export default function SepetPaneli({ rota }) {
+export default function SepetPaneli({ rota }: { rota: string }) {
   const { acik, setAcik, adet } = useSepet();
-  const panel = useRef(null);
+  const panel = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (acik) panel.current.showModal();
-    else panel.current.close();
+    if (acik) panel.current?.showModal();
+    else panel.current?.close();
   }, [acik]);
 
   // Panelden bir bağlantıya gidilince kapanır.
@@ -20,7 +20,7 @@ export default function SepetPaneli({ rota }) {
       aria-labelledby="sepet-baslik"
       onClose={() => setAcik(false)}
       onClick={(e) => {
-        if (e.target === panel.current || e.target.closest("a")) setAcik(false);
+        if (e.target === panel.current || (e.target as Element).closest("a")) setAcik(false);
       }}
       className="sepet-paneli m-0 ml-auto h-dvh max-h-none w-full max-w-md border-l-8 border-deri bg-raf text-parsomen"
     >

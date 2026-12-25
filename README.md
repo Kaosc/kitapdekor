@@ -5,11 +5,11 @@ E-Ticaret Uygulamaları dersi için hazırlanmış kurgusal kitap aksesuarı ma�
 - Site: https://kaosc.github.io/kitapdekor/
 - Ödev dosyası: [odev/isletme-taslak.xlsx](odev/isletme-taslak.xlsx)
 
-React, Vite ve Tailwind CSS ile yazıldı.
+React, TypeScript, Vite ve Tailwind CSS ile yazıldı.
 
 ```
 npm install
 npm run dev
 ```
 
-Ürün, fiyat ve stok bilgileri `src/data/urunler.js`, işletme bilgileri `src/data/isletme.js` dosyasındadır. `main` dalına gönderilen her değişiklik GitHub Pages'te yayınlanır.
+Ürün, fiyat ve stok bilgileri `src/data/urunler.ts`, işletme bilgileri `src/data/isletme.ts` dosyasındadır. `main` dalına gönderilen her değişiklik GitHub Pages'te yayınlanır.

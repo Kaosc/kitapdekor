@@ -19,7 +19,7 @@ export default function AltBilgi() {
   );
 }
 
-function Sutun({ baslik, baglantilar }) {
+function Sutun({ baslik, baglantilar }: { baslik: string; baglantilar: [url: string, ad: string][] }) {
   return (
     <div>
       <h2 className="font-gotik text-xl font-semibold text-saman">{baslik}</h2>

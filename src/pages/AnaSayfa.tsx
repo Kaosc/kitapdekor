@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import Cizim from "../components/Cizim";
 import UrunKarti from "../components/UrunKarti";
 import { ISLETME } from "../data/isletme";
-import { KATEGORILER, ONE_CIKANLAR, varyantBul } from "../data/katalog";
+import { KATEGORILER, ONE_CIKANLAR, varyantAl } from "../data/katalog";
 import { URUNLER } from "../data/urunler";
 import { kitaplik, okumaMasasi } from "../lib/cizim";
 
@@ -29,7 +29,7 @@ export default function AnaSayfa() {
         </div>
         <ul className="grid gap-y-12 min-[480px]:grid-cols-2 lg:grid-cols-4">
           {ONE_CIKANLAR.map((sku) => {
-            const { urun, varyant } = varyantBul(sku);
+            const { urun, varyant } = varyantAl(sku);
             return <UrunKarti key={sku} urun={urun} vitrin={varyant} />;
           })}
         </ul>
@@ -40,7 +40,7 @@ export default function AnaSayfa() {
         </h2>
         <ul className="grid gap-4 lg:grid-cols-3">
           {KATEGORILER.map((k) => {
-            const { urun, varyant } = varyantBul(k.ornek);
+            const { urun, varyant } = varyantAl(k.ornek);
             return (
               <li key={k.id}>
                 <a href={`#kategori-${k.id}`} className={`group flex h-44 overflow-hidden rounded-r-lg rounded-l-xs border-l-[14px] border-black/35 ${PANEL_RENKLERI[k.id]}`}>
@@ -80,7 +80,7 @@ function Hero() {
   const masa = useMemo(() => okumaMasasi(), []);
 
   return (
-    <section className="hero relative isolate overflow-hidden" data-kapali={!isik.renk} style={{ "--isik": isik.renk ?? "#4b4238" }}>
+    <section className="hero relative isolate overflow-hidden" data-kapali={!isik.renk} style={{ "--isik": isik.renk ?? "#4b4238" } as CSSProperties}>
       <div className="absolute inset-0 -z-20 [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: raflar }} />
       <div className="hero-golge absolute inset-0 -z-10" />
       <div className="kap grid items-center gap-x-8 gap-y-6 py-12 md:grid-cols-[1.1fr_1fr] md:py-16">

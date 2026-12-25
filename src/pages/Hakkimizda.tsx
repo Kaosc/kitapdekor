@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { ISLETME } from "../data/isletme";
 
-export default function Hakkimizda({ iletisimeGit }) {
-  const iletisim = useRef(null);
+export default function Hakkimizda({ iletisimeGit }: { iletisimeGit: boolean }) {
+  const iletisim = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (iletisimeGit) iletisim.current.scrollIntoView();
+    if (iletisimeGit) iletisim.current?.scrollIntoView();
   }, [iletisimeGit]);
 
   return (
@@ -46,7 +46,7 @@ export default function Hakkimizda({ iletisimeGit }) {
   );
 }
 
-function Satir({ ad, children }) {
+function Satir({ ad, children }: { ad: string; children: ReactNode }) {
   return (
     <div className="grid gap-x-8 border-b border-deri py-3 sm:grid-cols-[13rem_1fr]">
       <dt className="font-bold text-saman">{ad}</dt>

@@ -5,7 +5,7 @@ import { useSepet } from "../lib/sepet";
 
 export default function Sepet() {
   const { adet, odenecek, bosalt } = useSepet();
-  const [siparis, setSiparis] = useState(null);
+  const [siparis, setSiparis] = useState<{ no: string; adet: number; tutar: number } | null>(null);
 
   if (siparis)
     return (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import AltBilgi from "./components/AltBilgi";
 import SepetPaneli from "./components/SepetPaneli";
 import UstMenu from "./components/UstMenu";
@@ -10,7 +10,7 @@ import Sepet from "./pages/Sepet";
 import UrunDetay from "./pages/UrunDetay";
 import Urunler from "./pages/Urunler";
 
-function sayfaBul(rota, arama, setArama) {
+function sayfaBul(rota: string, arama: string, setArama: (arama: string) => void): [string | null, ReactNode] {
   const bulunan = varyantBul(rota);
   if (bulunan) return [bulunan.urun.ad, <UrunDetay key={rota} {...bulunan} />];
   if (rota === "sepet") return ["Sepet", <Sepet />];

@@ -1,8 +1,10 @@
 // Ürün görselleri: her varyant için SVG çizim üretir.
 // cizim(urun, varyant, gorunum) -> svg metni. gorunum: "on" | "kullanim" | "olcu"
+import type { Gorunum, Urun, Varyant } from "../types";
+
 let sayac = 0;
 
-const svg = (icerik, baslik, zemin) => {
+const svg = (icerik: string, baslik: string, zemin: "gece" | "parsomen") => {
   const id = "z" + ++sayac;
   const renk = zemin === "gece" ? ["#4a3524", "#1d130c"] : ["#d3bf8e", "#a08550"];
   return `<svg viewBox="0 0 400 400" role="img" aria-label="${baslik}">
@@ -11,7 +13,7 @@ const svg = (icerik, baslik, zemin) => {
     <rect width="400" height="400" fill="url(#${id})"/>${icerik}</svg>`;
 };
 
-const olcuCizgisi = (x, y, w, h, en, boy) => `
+const olcuCizgisi = (x: number, y: number, w: number, h: number, en: string | number, boy: string | number) => `
   <g stroke="#3a2413" stroke-width="1.5" fill="none">
     <path d="M${x - 24} ${y}v${h}M${x - 30} ${y}h12M${x - 30} ${y + h}h12"/>
     <path d="M${x} ${y + h + 22}h${w}M${x} ${y + h + 16}v12M${x + w} ${y + h + 16}v12"/></g>
@@ -21,7 +23,7 @@ const olcuCizgisi = (x, y, w, h, en, boy) => `
 
 /* ---------- Kılıflar ---------- */
 
-const KUMAS = {
+const KUMAS: Record<string, [ana: string, koyu: string, iplik: string]> = {
   "Siyah": ["#2b2826", "#171513", "#8d8172"],
   "Lacivert": ["#28385c", "#17213a", "#a3a9b5"],
   "Çiçek Desenli": ["#6d3338", "#45191f", "#e0c58f"],
@@ -29,9 +31,9 @@ const KUMAS = {
   "Bordo": ["#6e2027", "#3f0e14", "#d9ac62"],
 };
 
-const desenler = (id, renk, cicekli) => {
-  const [ana, koyu, iplik] = renk;
-  const cicek = (x, y, r, c) =>
+const desenler = (id: string, renk: [string, string, string]) => {
+  const [ana, koyu] = renk;
+  const cicek = (x: number, y: number, r: number, c: string) =>
     `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288]
       .map((a) => `<ellipse cx="0" cy="${-r}" rx="${r * 0.62}" ry="${r}" fill="${c}" transform="rotate(${a})"/>`)
       .join("")}<circle r="${r * 0.5}" fill="#5a2a14"/></g>`;
@@ -50,18 +52,18 @@ const desenler = (id, renk, cicekli) => {
   </defs>`;
 };
 
-function kilif(deri, boy, renkAdi, gorunum) {
+function kilif(deri: boolean, boy: string, renkAdi: string, gorunum: Gorunum) {
   const id = "k" + ++sayac;
   const renk = KUMAS[renkAdi];
   const [ana, koyu, iplik] = renk;
   const cicekli = renkAdi === "Çiçek Desenli";
   const buyuk = boy.startsWith("Büyük");
-  const dolgu = (d) => `<path d="${d}" fill="url(#${id}g)"/>
+  const dolgu = (d: string) => `<path d="${d}" fill="url(#${id}g)"/>
     ${cicekli ? `<path d="${d}" fill="url(#${id}c)"/>` : ""}
     ${deri ? "" : `<path d="${d}" fill="url(#${id}d)"/>`}<path d="${d}" fill="url(#${id}i)"/>`;
-  const kutu = (x, y, w, h, r = 8) =>
+  const kutu = (x: number, y: number, w: number, h: number, r = 8) =>
     `M${x + r} ${y}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - 2 * r}q0 ${r} ${-r} ${r}h${-(w - 2 * r)}q${-r} 0 ${-r} ${-r}v${-(h - 2 * r)}q0 ${-r} ${r} ${-r}z`;
-  const kalem = (x, y, b) => `<g><rect x="${x}" y="${y}" width="10" height="${b}" rx="4" fill="#2a1a10"/>
+  const kalem = (x: number, y: number, b: number) => `<g><rect x="${x}" y="${y}" width="10" height="${b}" rx="4" fill="#2a1a10"/>
     <rect x="${x}" y="${y + 34}" width="10" height="5" fill="#d9ac62"/><rect x="${x + 7}" y="${y + 5}" width="3" height="30" rx="1.5" fill="#d9ac62"/>
     <path d="M${x + 1} ${y + b - 2}h8l-4 14z" fill="#d9ac62"/></g>`;
 
@@ -117,7 +119,7 @@ function kilif(deri, boy, renkAdi, gorunum) {
 /* ---------- Açık kitap (kullanım görünümü) ---------- */
 
 function acikKitap(kagit = "#e8dab4") {
-  const satir = (x0, x1, egim) =>
+  const satir = (x0: number, x1: number, egim: number) =>
     Array.from({ length: 11 }, (_, i) => {
       const y = 150 + i * 17;
       return `M${x0} ${y + (egim > 0 ? 6 : 0)}Q${(x0 + x1) / 2} ${y - 7} ${x1 - (i === 6 ? 40 : 0)} ${y + (egim > 0 ? 0 : 6)}`;
@@ -131,14 +133,14 @@ function acikKitap(kagit = "#e8dab4") {
 
 /* ---------- Ayraçlar ---------- */
 
-const METAL = {
+const METAL: Record<string, [acik: string, orta: string, koyu: string, puskul: string]> = {
   "Gold": ["#f3dc9a", "#c0913b", "#7a5317", "#8f2f27"],
   "Gümüş": ["#f1efe9", "#a9a8a4", "#5e5c59", "#2f3d5c"],
   "Antik Bronz": ["#c89a68", "#80532c", "#3f2510", "#4d5b35"],
   "Siyah": ["#56504b", "#2a2624", "#d6c9a8", "#1b1715"],
 };
 
-function metalAyrac(model, w, h) {
+function metalAyrac(model: string, w: number, h: number) {
   const id = "m" + ++sayac;
   const [metal] = model.split(" - ");
   const [acik, orta, koyu, puskul] = METAL[metal];
@@ -151,7 +153,7 @@ function metalAyrac(model, w, h) {
     }).join("");
     motif = `<path d="M${c} ${h * 0.93}V${h * 0.24}"/><path d="${tel}"/><path d="M${c} ${h * 0.23}C${w * 0.05} ${h * 0.38} ${w * 0.08} ${h * 0.7} ${c} ${h * 0.86}C${w * 0.92} ${h * 0.7} ${w * 0.95} ${h * 0.38} ${c} ${h * 0.23}"/>`;
   } else if (model.includes("Yaprak")) {
-    motif = `<path d="M${c} ${h * 0.94}V${h * 0.24}"/>` + [0.3, 0.42, 0.54, 0.66, 0.78].map((y, i) =>
+    motif = `<path d="M${c} ${h * 0.94}V${h * 0.24}"/>` + [0.3, 0.42, 0.54, 0.66, 0.78].map((y) =>
       [-1, 1].map((s) => `<path fill="${koyu}" fill-opacity=".35" d="M${c} ${h * (y + 0.08)}q${s * w * 0.08} ${-h * 0.09} ${s * w * 0.36} ${-h * 0.1}q${-s * w * 0.02} ${h * 0.09} ${-s * w * 0.36} ${h * 0.1}"/>`).join("")).join("");
   } else {
     motif = [0.2, 0.35, 0.5, 0.65, 0.8].map((x, i) => `<path d="M${w * x} ${h * (0.3 + Math.abs(2 - i) * 0.05)}V${h * (0.92 - Math.abs(2 - i) * 0.05)}"/>`).join("");
@@ -168,15 +170,15 @@ function metalAyrac(model, w, h) {
     <circle cx="${w * 1.34}" cy="${h * 0.155}" r="7" fill="${orta}"/><rect x="${w * 1.34 - 7}" y="${h * 0.185}" width="14" height="5" fill="${orta}"/>`;
 }
 
-function kartonAyrac(desen, w, h) {
+function kartonAyrac(desen: string, w: number, h: number) {
   const kedi = desen.startsWith("Kedi");
   const baykus = desen.startsWith("Baykuş");
   const zemin = kedi ? "#7f3b2f" : baykus ? "#26304a" : "#e9dfc0";
-  const kediCiz = (x, y, s, r, yon) => `<g transform="translate(${x} ${y}) scale(${s * yon} ${s})">
+  const kediCiz = (x: number, y: number, s: number, r: string, yon: number) => `<g transform="translate(${x} ${y}) scale(${s * yon} ${s})">
     <path fill="none" stroke="${r}" stroke-width="5" stroke-linecap="round" d="M13 44q18 2 13-16"/>
     <path fill="${r}" d="M-14 48q-4-30 6-36q-8-7-6-22l9 6q5-2 10 0l9-6q2 15-6 22q10 6 6 36z"/>
     <path stroke="#2a190d" stroke-width="1.4" fill="none" d="M-6 3q2-3 4 0M2 3q2-3 4 0M-2 8l2 2l2-2"/></g>`;
-  const baykusCiz = (x, y, tuy) => `<g transform="translate(${x} ${y})">
+  const baykusCiz = (x: number, y: number, tuy: string) => `<g transform="translate(${x} ${y})">
     <path fill="${tuy}" d="M-15-16l7 4h16l7-4q4 14 2 26q-3 16-17 18q-14-2-17-18q-2-12 2-26z"/>
     <path fill="#ead9ad" d="M0 2q9 2 9 11q-1 9-9 11q-8-2-9-11q0-9 9-11z"/>
     <path fill="none" stroke="${tuy}" stroke-width="1.5" d="M-5 10l2.500 3l2.500-3l2.500 3l2.500-3M-5 16l2.500 3l2.500-3l2.500 3l2.500-3"/>
@@ -208,10 +210,10 @@ function kartonAyrac(desen, w, h) {
     <rect x="3.5" y="3.5" width="${w - 7}" height="${h - 7}" rx="2" fill="none" stroke="${kedi || baykus ? "#d6b46a" : "#8b7a4a"}" stroke-width="1.3"/>${ic}`;
 }
 
-function ayrac(metal, secim, gorunum) {
+function ayrac(metal: boolean, secim: string[], gorunum: Gorunum) {
   const boy = metal ? 15 : secim[0].startsWith("Büyük") ? 25 : 15;
   const k = metal ? 19 : gorunum === "olcu" ? 12 : 14;
-  const ciz = (olcek) => (metal ? metalAyrac(secim[0], 5 * olcek, boy * olcek) : kartonAyrac(secim[1], 5 * olcek, boy * olcek));
+  const ciz = (olcek: number) => (metal ? metalAyrac(secim[0], 5 * olcek, boy * olcek) : kartonAyrac(secim[1], 5 * olcek, boy * olcek));
   if (gorunum === "kullanim")
     return acikKitap() + `<g transform="translate(${metal ? 236 : 250} ${boy === 25 ? 72 : 84}) rotate(3)">${ciz(metal ? 14 : 11)}</g>`;
   const w = 5 * k, h = boy * k;
@@ -224,10 +226,10 @@ function ayrac(metal, secim, gorunum) {
 
 /* ---------- Okuma ışıkları ---------- */
 
-const GOVDE = { "Siyah": ["#4a4541", "#1a1715"], "Beyaz": ["#f4efe3", "#b9ae9a"], "Pembe": ["#e2a7a4", "#a9625f"], "Mavi": ["#8aa3bd", "#46607c"] };
+const GOVDE: Record<string, [acik: string, koyu: string]> = { "Siyah": ["#4a4541", "#1a1715"], "Beyaz": ["#f4efe3", "#b9ae9a"], "Pembe": ["#e2a7a4", "#a9625f"], "Mavi": ["#8aa3bd", "#46607c"] };
 
 // Mandalın tutunduğu nokta (0,0); ışık sola-aşağı bakar.
-function lamba(genis, renk, isik) {
+function lamba(genis: boolean, renk: string, isik: string) {
   const id = "l" + ++sayac;
   const [acik, koyu] = GOVDE[renk];
   const boyun = genis ? "M0-26C6-120 74-190 4-208C-30-216-56-206-70-190" : "M0-22C2-84 38-124 4-142C-12-150-28-146-40-138";
@@ -243,11 +245,11 @@ function lamba(genis, renk, isik) {
     <path d="M-23 4h20l-3 44q-8 6-14 0zM23 4h-20l3 44q8 6 14 0z" fill="url(#${id}g)" stroke="${koyu}"/>`;
 }
 
-function isikRengi(secim) {
+function isikRengi(secim: string[]) {
   return secim[1] === "Beyaz Işık" ? "#eef3f5" : secim[1] === "Sarı Işık" ? "#ffd277" : "#fbe8bd";
 }
 
-function okumaIsigi(genis, secim, gorunum) {
+function okumaIsigi(genis: boolean, secim: string[], gorunum: Gorunum) {
   const isik = isikRengi(secim);
   if (gorunum === "kullanim") {
     const id = "u" + ++sayac;
@@ -266,18 +268,18 @@ function okumaIsigi(genis, secim, gorunum) {
 
 /* ---------- Dışa açılanlar ---------- */
 
-export function cizim(urun, varyant, gorunum = "on") {
+export function cizim(urun: Urun, varyant: Varyant, gorunum: Gorunum = "on") {
   const s = varyant.secim;
   const baslik = `${urun.ad}, ${s.join(", ")}` + { on: "", kullanim: " (kullanım)", olcu: " (ölçüler)" }[gorunum];
-  const ic = {
+  const cizimler: Record<string, () => string> = {
     "KD-KLF-01": () => kilif(false, s[0], s[1], gorunum),
     "KD-KLF-02": () => kilif(true, s[0], s[1], gorunum),
     "KD-AYR-01": () => ayrac(true, s, gorunum),
     "KD-AYR-02": () => ayrac(false, s, gorunum),
     "KD-ISK-01": () => okumaIsigi(false, s, gorunum),
     "KD-ISK-02": () => okumaIsigi(true, s, gorunum),
-  }[urun.sku]();
-  return svg(ic, baslik, urun.kategori === "isik" ? "gece" : "parsomen");
+  };
+  return svg(cizimler[urun.sku](), baslik, urun.kategori === "isik" ? "gece" : "parsomen");
 }
 
 // Ana sayfadaki kitaplık: tekrar üretilebilir rastgele kitap sırtları
