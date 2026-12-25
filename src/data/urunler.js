@@ -23,9 +23,11 @@ export const URUNLER = [
       { "sku": "KD-KLF-01-STD-SYH", "secim": ["Standart Boy", "Siyah"], "fiyat": 249.9, "indirimli": 199.92, "stok": 12 },
       { "sku": "KD-KLF-01-STD-LCV", "secim": ["Standart Boy", "Lacivert"], "fiyat": 249.9, "indirimli": 199.92, "stok": 14 },
       { "sku": "KD-KLF-01-STD-CCK", "secim": ["Standart Boy", "Çiçek Desenli"], "fiyat": 269.9, "indirimli": 215.92, "stok": 16 },
+      { "sku": "KD-KLF-01-STD-BRD", "secim": ["Standart Boy", "Bordo"], "fiyat": 249.9, "indirimli": 199.92, "stok": 18 },
       { "sku": "KD-KLF-01-BYK-SYH", "secim": ["Büyük Boy", "Siyah"], "fiyat": 289.9, "indirimli": 231.92, "stok": 42 },
       { "sku": "KD-KLF-01-BYK-LCV", "secim": ["Büyük Boy", "Lacivert"], "fiyat": 289.9, "indirimli": 231.92, "stok": 13 },
-      { "sku": "KD-KLF-01-BYK-CCK", "secim": ["Büyük Boy", "Çiçek Desenli"], "fiyat": 309.9, "indirimli": 247.92, "stok": 32 }
+      { "sku": "KD-KLF-01-BYK-CCK", "secim": ["Büyük Boy", "Çiçek Desenli"], "fiyat": 309.9, "indirimli": 247.92, "stok": 32 },
+      { "sku": "KD-KLF-01-BYK-BRD", "secim": ["Büyük Boy", "Bordo"], "fiyat": 289.9, "indirimli": 231.92, "stok": 21 }
     ]
   },
   {
@@ -96,8 +98,10 @@ export const URUNLER = [
     },
     "aciklama": "Okuma molalarına biraz neşe ve renk katmaya ne dersin? Birbirinden tatlı kedili ve huzur veren botanik desenleriyle kitaplarının arasından sana gülümseyecek. Kalın ve mat dokulu özel yüzeyi sayesinde kolayca yıpranmaz, iki farklı boy seçeneğiyle her boyuttaki kitabına tam uyum sağlar.",
     "varyantlar": [
+      { "sku": "KD-AYR-02-STD-BKS", "secim": ["Standart Boy", "Baykuşlu Desen"], "fiyat": 79.9, "indirimli": 63.92, "stok": 25 },
       { "sku": "KD-AYR-02-STD-KED", "secim": ["Standart Boy", "Kedili Desen"], "fiyat": 79.9, "indirimli": 63.92, "stok": 12 },
       { "sku": "KD-AYR-02-STD-BTN", "secim": ["Standart Boy", "Botanik Desen"], "fiyat": 79.9, "indirimli": 63.92, "stok": 54 },
+      { "sku": "KD-AYR-02-BYK-BKS", "secim": ["Büyük Boy", "Baykuşlu Desen"], "fiyat": 89.9, "indirimli": 71.92, "stok": 19 },
       { "sku": "KD-AYR-02-BYK-KED", "secim": ["Büyük Boy", "Kedili Desen"], "fiyat": 89.9, "indirimli": 71.92, "stok": 52 },
       { "sku": "KD-AYR-02-BYK-BTN", "secim": ["Büyük Boy", "Botanik Desen"], "fiyat": 89.9, "indirimli": 71.92, "stok": 42 }
     ]
@@ -147,7 +151,8 @@ export const URUNLER = [
     "varyantlar": [
       { "sku": "KD-ISK-02-SYH-3MD", "secim": ["Siyah"], "fiyat": 349.9, "indirimli": 279.92, "stok": 56 },
       { "sku": "KD-ISK-02-BYZ-3MD", "secim": ["Beyaz"], "fiyat": 349.9, "indirimli": 279.92, "stok": 23 },
-      { "sku": "KD-ISK-02-PMB-3MD", "secim": ["Pembe"], "fiyat": 349.9, "indirimli": 279.92, "stok": 23 }
+      { "sku": "KD-ISK-02-PMB-3MD", "secim": ["Pembe"], "fiyat": 349.9, "indirimli": 279.92, "stok": 23 },
+      { "sku": "KD-ISK-02-MAV-3MD", "secim": ["Mavi"], "fiyat": 349.9, "indirimli": 279.92, "stok": 17 }
     ]
   }
 ];

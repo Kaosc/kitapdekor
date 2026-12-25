@@ -170,17 +170,30 @@ function metalAyrac(model, w, h) {
 
 function kartonAyrac(desen, w, h) {
   const kedi = desen.startsWith("Kedi");
-  const zemin = kedi ? "#7f3b2f" : "#e9dfc0";
+  const baykus = desen.startsWith("Baykuş");
+  const zemin = kedi ? "#7f3b2f" : baykus ? "#26304a" : "#e9dfc0";
   const kediCiz = (x, y, s, r, yon) => `<g transform="translate(${x} ${y}) scale(${s * yon} ${s})">
     <path fill="none" stroke="${r}" stroke-width="5" stroke-linecap="round" d="M13 44q18 2 13-16"/>
     <path fill="${r}" d="M-14 48q-4-30 6-36q-8-7-6-22l9 6q5-2 10 0l9-6q2 15-6 22q10 6 6 36z"/>
     <path stroke="#2a190d" stroke-width="1.4" fill="none" d="M-6 3q2-3 4 0M2 3q2-3 4 0M-2 8l2 2l2-2"/></g>`;
+  const baykusCiz = (x, y, tuy) => `<g transform="translate(${x} ${y})">
+    <path fill="${tuy}" d="M-15-16l7 4h16l7-4q4 14 2 26q-3 16-17 18q-14-2-17-18q-2-12 2-26z"/>
+    <path fill="#ead9ad" d="M0 2q9 2 9 11q-1 9-9 11q-8-2-9-11q0-9 9-11z"/>
+    <path fill="none" stroke="${tuy}" stroke-width="1.5" d="M-5 10l2.500 3l2.500-3l2.500 3l2.500-3M-5 16l2.500 3l2.500-3l2.500 3l2.500-3"/>
+    <g fill="#f3e6c4"><circle cx="-6.500" cy="-4" r="6.500"/><circle cx="6.500" cy="-4" r="6.500"/></g>
+    <g fill="#1c120a"><circle cx="-6" cy="-4" r="3"/><circle cx="6" cy="-4" r="3"/></g><path fill="#d6953c" d="M-3-1h6l-3 6z"/></g>`;
   let ic = "";
   if (kedi) {
     const adet = Math.floor(h / 62), renk = ["#e8d5a2", "#2b1c14", "#cf9450"];
     for (let i = 0; i < adet; i++) {
       const y = ((i + 0.5) * h) / adet - 18;
       ic += kediCiz(w / 2 - 2, y, 0.86, renk[i % 3], i % 2 ? -1 : 1) + `<path d="M7 ${y + 42}H${w - 7}" stroke="#d6b46a" stroke-width="2"/>`;
+    }
+  } else if (baykus) {
+    const adet = Math.floor(h / 62), renk = ["#a9794a", "#8c8f96", "#c49a5a"];
+    for (let i = 0; i < adet; i++) {
+      const y = ((i + 0.5) * h) / adet - 4;
+      ic += baykusCiz(w / 2, y, renk[i % 3]) + `<path d="M7 ${y + 28}H${w - 7}" stroke="#8a6038" stroke-width="3"/><circle cx="${i % 2 ? 12 : w - 12}" cy="${y - 23}" r="1.8" fill="#f0d596"/>`;
     }
   } else {
     ic = `<path d="M${w / 2} ${h - 12}C${w * 0.3} ${h * 0.7} ${w * 0.7} ${h * 0.4} ${w / 2} 22" stroke="#4d5b35" stroke-width="2.4" fill="none"/>`;
@@ -192,7 +205,7 @@ function kartonAyrac(desen, w, h) {
     ic += `<g transform="translate(${w / 2} 22)">${[0, 60, 120, 180, 240, 300].map((a) => `<ellipse cy="-8" rx="4.6" ry="8" fill="#a8483a" transform="rotate(${a})"/>`).join("")}<circle r="4" fill="#dcb85f"/></g>`;
   }
   return `<rect x="5" y="7" width="${w}" height="${h}" rx="4" opacity=".3"/><rect width="${w}" height="${h}" rx="4" fill="${zemin}"/>
-    <rect x="3.5" y="3.5" width="${w - 7}" height="${h - 7}" rx="2" fill="none" stroke="${kedi ? "#d6b46a" : "#8b7a4a"}" stroke-width="1.3"/>${ic}`;
+    <rect x="3.5" y="3.5" width="${w - 7}" height="${h - 7}" rx="2" fill="none" stroke="${kedi || baykus ? "#d6b46a" : "#8b7a4a"}" stroke-width="1.3"/>${ic}`;
 }
 
 function ayrac(metal, secim, gorunum) {
@@ -211,7 +224,7 @@ function ayrac(metal, secim, gorunum) {
 
 /* ---------- Okuma ışıkları ---------- */
 
-const GOVDE = { "Siyah": ["#4a4541", "#1a1715"], "Beyaz": ["#f4efe3", "#b9ae9a"], "Pembe": ["#e2a7a4", "#a9625f"] };
+const GOVDE = { "Siyah": ["#4a4541", "#1a1715"], "Beyaz": ["#f4efe3", "#b9ae9a"], "Pembe": ["#e2a7a4", "#a9625f"], "Mavi": ["#8aa3bd", "#46607c"] };
 
 // Mandalın tutunduğu nokta (0,0); ışık sola-aşağı bakar.
 function lamba(genis, renk, isik) {
