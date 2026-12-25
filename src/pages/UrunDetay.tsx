@@ -1,27 +1,46 @@
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
 import Adet from "../components/Adet";
-import Cizim from "../components/Cizim";
 import Fiyat from "../components/Fiyat";
-import UrunKarti from "../components/UrunKarti";
-import { KATEGORILER } from "../data/katalog";
+import Gorsel, { gorselYolu } from "../components/Gorsel";
+import OlcuCizimi from "../components/OlcuCizimi";
+import UrunIzgarasi from "../components/UrunIzgarasi";
+import { enUygun, KATEGORILER } from "../data/katalog";
 import { KARGO, URUNLER } from "../data/urunler";
 import { useSepet } from "../lib/sepet";
-import type { Gorunum, UrunVaryanti } from "../types";
+import type { UrunVaryanti } from "../types";
+
+type Gorunum = "urun" | "yakin" | "olcu";
 
 const GORUNUMLER: [Gorunum, string][] = [
-  ["on", "Ürün"],
-  ["kullanim", "Kullanım"],
+  ["urun", "Ürün"],
+  ["yakin", "Yakından"],
   ["olcu", "Ölçüler"],
 ];
 
+// Yakından bakınca fotoğrafın büyütüleceği nokta
+const YAKIN_NOKTA: Record<string, string> = {
+  "KD-KLF-01": "62% 48%",
+  "KD-KLF-02": "66% 50%",
+  "KD-AYR-01": "42% 32%",
+  "KD-AYR-02": "52% 48%",
+  "KD-ISK-01": "56% 6%",
+  "KD-ISK-02": "44% 100%",
+};
+
 export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
   const [varyant, setVaryant] = useState(ilk);
-  const [gorunum, setGorunum] = useState<Gorunum>("on");
+  const [gorunum, setGorunum] = useState<Gorunum>("urun");
   const [adet, setAdet] = useState(1);
   const { ekle, sepettekiAdet } = useSepet();
   const kategori = KATEGORILER.find((k) => k.id === urun.kategori)!;
   const kalan = varyant.stok - sepettekiAdet(varyant.sku);
   const secilenAdet = Math.max(1, Math.min(adet, kalan));
+
+  // Renk değişince yeni fotoğraf beklemeden gelsin diye hepsi önden yüklenir.
+  useEffect(() => {
+    for (const v of urun.varyantlar) new Image().src = gorselYolu(v.sku);
+  }, [urun]);
 
   const sec = (sira: number, deger: string) => {
     const secim = varyant.secim.with(sira, deger);
@@ -35,23 +54,62 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
   return (
     <div className="kap mt-6">
       <nav aria-label="Konum" className="mb-6 flex flex-wrap gap-x-2 text-soluk">
-        <a href="#" className="hover:text-saman">Ana sayfa</a>/
-        <a href={`#kategori-${kategori.id}`} className="hover:text-saman">{kategori.ad}</a>/
-        <span className="text-parsomen">{urun.ad}</span>
+        <a href="#" className="hover:text-saman">
+          Ana sayfa
+        </a>
+        /
+        <a href={`#kategori-${kategori.id}`} className="hover:text-saman">
+          {kategori.ad}
+        </a>
+        /<span className="text-parsomen">{urun.ad}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="lg:sticky lg:top-36 lg:self-start">
-          <Cizim urun={urun} varyant={varyant} gorunum={gorunum} className="aspect-square overflow-hidden rounded-sm border-8 border-deri" />
+          <div className="relative aspect-square overflow-hidden rounded-sm border-8 border-deri">
+            {/* Yeni fotoğraf eskisinin üstünde belirir, arada boşluk görünmez. */}
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={gorunum === "olcu" ? `olcu-${varyant.sku}` : varyant.sku}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { delay: 0.35, duration: 0.05 } }}
+                transition={{ duration: 0.35 }}
+              >
+                {gorunum === "olcu" ? (
+                  <OlcuCizimi urun={urun} varyant={varyant} className="size-full" />
+                ) : (
+                  <motion.img
+                    src={gorselYolu(varyant.sku)}
+                    alt={`${urun.ad}, ${varyant.secim.join(", ")}`}
+                    width={1024}
+                    height={1024}
+                    className="size-full object-cover"
+                    style={{ transformOrigin: YAKIN_NOKTA[urun.sku] }}
+                    initial={false}
+                    animate={{ scale: gorunum === "yakin" ? 2 : 1 }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
           <div className="mt-3 grid grid-cols-3 gap-3" role="group" aria-label="Ürün görselleri">
             {GORUNUMLER.map(([id, ad]) => (
               <button key={id} onClick={() => setGorunum(id)} aria-pressed={gorunum === id} className="group text-left">
-                <Cizim
-                  urun={urun}
-                  varyant={varyant}
-                  gorunum={id}
-                  className="aspect-square overflow-hidden rounded-sm border-4 border-raf group-hover:border-kestane group-aria-pressed:border-saman"
-                />
+                <div className="aspect-square overflow-hidden rounded-sm border-4 border-raf transition-colors group-hover:border-kestane group-aria-pressed:border-saman">
+                  {id === "olcu" ? (
+                    <OlcuCizimi urun={urun} varyant={varyant} className="size-full" />
+                  ) : (
+                    <div
+                      className="size-full"
+                      style={id === "yakin" ? { scale: 2, transformOrigin: YAKIN_NOKTA[urun.sku] } : undefined}
+                    >
+                      <Gorsel varyant={varyant} sizes="12rem" className="size-full" />
+                    </div>
+                  )}
+                </div>
                 <span className="group-aria-pressed:text-saman">{ad}</span>
               </button>
             ))}
@@ -62,10 +120,15 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
           <h1 className="font-gotik text-4xl font-semibold leading-tight sm:text-5xl">{urun.ad}</h1>
           <p className="mt-2 text-lg">{varyant.secim.join(", ")}</p>
           <p className="text-soluk">SKU: {varyant.sku}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <motion.div
+            key={varyant.sku}
+            initial={{ opacity: 0.2 }}
+            animate={{ opacity: 1 }}
+            className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2"
+          >
             <Fiyat varyant={varyant} buyuk />
             <span className="rounded-xs bg-rubrik px-2 py-0.5 font-bold">%20 indirim</span>
-          </div>
+          </motion.div>
           <p className="text-soluk">KDV dahil</p>
 
           {urun.secenekler.map((ad, i) => (
@@ -99,7 +162,14 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <Adet deger={secilenAdet} enCok={kalan} degistir={setAdet} etiket="Adet" />
-            <button className="dugme flex-1" disabled={kalan <= 0} onClick={() => { ekle(varyant.sku, secilenAdet); setAdet(1); }}>
+            <button
+              className="dugme flex-1"
+              disabled={kalan <= 0}
+              onClick={() => {
+                ekle(varyant.sku, secilenAdet);
+                setAdet(1);
+              }}
+            >
               Sepete ekle
             </button>
           </div>
@@ -132,13 +202,12 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
         <h2 id="diger" className="baslik mb-8">
           Yanına yakışanlar
         </h2>
-        <ul className="grid gap-y-12 min-[480px]:grid-cols-2 lg:grid-cols-3">
-          {URUNLER.filter((u) => u.kategori !== urun.kategori)
+        <UrunIzgarasi
+          kartlar={URUNLER.filter((u) => u.kategori !== urun.kategori)
             .slice(0, 3)
-            .map((u) => (
-              <UrunKarti key={u.sku} urun={u} />
-            ))}
-        </ul>
+            .map((u) => ({ urun: u, varyant: enUygun(u) }))}
+          className="gap-y-12 lg:grid-cols-3"
+        />
       </section>
     </div>
   );

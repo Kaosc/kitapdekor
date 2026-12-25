@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { useState } from "react";
 import { BosSepet, SepetOzeti, SepetSatirlari } from "../components/SepetIcerik";
 import { fiyatYaz } from "../data/katalog";
@@ -9,7 +10,7 @@ export default function Sepet() {
 
   if (siparis)
     return (
-      <div className="kap mt-10 max-w-2xl">
+      <motion.div className="kap mt-10 max-w-2xl" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="baslik">Siparişin alındı</h1>
         <p className="mt-4 text-lg">
           Sipariş numaran {siparis.no}. {siparis.adet} ürün için toplam {fiyatYaz(siparis.tutar)}.
@@ -18,7 +19,7 @@ export default function Sepet() {
         <a href="#urunler" className="dugme mt-6">
           Alışverişe devam et
         </a>
-      </div>
+      </motion.div>
     );
 
   const tamamla = () => {

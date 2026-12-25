@@ -4,11 +4,15 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "gorseller": "node scripts/gorseller.mjs",
+    "predev": "npm run gorseller",
     "dev": "vite",
+    "prebuild": "npm run gorseller",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -17,6 +21,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

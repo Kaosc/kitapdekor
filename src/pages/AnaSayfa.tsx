@@ -1,15 +1,15 @@
-import { useMemo, useState, type CSSProperties } from "react";
-import Cizim from "../components/Cizim";
-import UrunKarti from "../components/UrunKarti";
+import { motion } from "motion/react";
+import { useState } from "react";
+import Gorsel, { gorselYolu } from "../components/Gorsel";
+import UrunIzgarasi from "../components/UrunIzgarasi";
 import { ISLETME } from "../data/isletme";
 import { KATEGORILER, ONE_CIKANLAR, varyantAl } from "../data/katalog";
 import { URUNLER } from "../data/urunler";
-import { kitaplik, okumaMasasi } from "../lib/cizim";
 
 const ISIKLAR = [
-  { ad: "Sarı ışık", renk: "#ffc862" },
-  { ad: "Beyaz ışık", renk: "#e9f0f4" },
-  { ad: "Kapalı", renk: null },
+  { ad: "Sarı ışık", gorsel: "hero-sari" },
+  { ad: "Beyaz ışık", gorsel: "hero-beyaz" },
+  { ad: "Kapalı", gorsel: "hero-kapali" },
 ];
 
 const PANEL_RENKLERI = { kilif: "bg-[#5a1c21]", ayrac: "bg-[#5c421d]", isik: "bg-[#2e3524]" };
@@ -27,12 +27,7 @@ export default function AnaSayfa() {
             Tümünü gör
           </a>
         </div>
-        <ul className="grid gap-y-12 min-[480px]:grid-cols-2 lg:grid-cols-4">
-          {ONE_CIKANLAR.map((sku) => {
-            const { urun, varyant } = varyantAl(sku);
-            return <UrunKarti key={sku} urun={urun} vitrin={varyant} />;
-          })}
-        </ul>
+        <UrunIzgarasi kartlar={ONE_CIKANLAR.map(varyantAl)} className="gap-y-12 lg:grid-cols-4" />
       </section>
       <section className="kap mt-20" aria-labelledby="kategoriler">
         <h2 id="kategoriler" className="baslik mb-8">
@@ -40,7 +35,6 @@ export default function AnaSayfa() {
         </h2>
         <ul className="grid gap-4 lg:grid-cols-3">
           {KATEGORILER.map((k) => {
-            const { urun, varyant } = varyantAl(k.ornek);
             return (
               <li key={k.id}>
                 <a href={`#kategori-${k.id}`} className={`group flex h-44 overflow-hidden rounded-r-lg rounded-l-xs border-l-[14px] border-black/35 ${PANEL_RENKLERI[k.id]}`}>
@@ -49,7 +43,11 @@ export default function AnaSayfa() {
                     <p className="mt-2">{k.metin}</p>
                     <p className="text-parsomen/75">{URUNLER.filter((u) => u.kategori === k.id).length} ürün</p>
                   </div>
-                  <Cizim urun={urun} varyant={varyant} className="w-44 shrink-0" />
+                  <Gorsel
+                    varyant={varyantAl(k.ornek).varyant}
+                    sizes="11rem"
+                    className="h-full w-44 shrink-0 transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
                 </a>
               </li>
             );
@@ -76,15 +74,26 @@ export default function AnaSayfa() {
 
 function Hero() {
   const [isik, setIsik] = useState(ISIKLAR[0]);
-  const raflar = useMemo(() => kitaplik(), []);
-  const masa = useMemo(() => okumaMasasi(), []);
 
   return (
-    <section className="hero relative isolate overflow-hidden" data-kapali={!isik.renk} style={{ "--isik": isik.renk ?? "#4b4238" } as CSSProperties}>
-      <div className="absolute inset-0 -z-20 [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: raflar }} />
-      <div className="hero-golge absolute inset-0 -z-10" />
-      <div className="kap grid items-center gap-x-8 gap-y-6 py-12 md:grid-cols-[1.1fr_1fr] md:py-16">
-        <div>
+    <section className="relative isolate flex flex-col overflow-hidden md:min-h-[36rem] md:justify-center">
+      <div className="hero-foto relative order-last aspect-[4/3] md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+        {ISIKLAR.map((i) => (
+          <motion.img
+            key={i.ad}
+            src={gorselYolu(i.gorsel)}
+            alt=""
+            width={1600}
+            height={900}
+            className="absolute inset-0 size-full object-cover object-[92%_30%]"
+            initial={false}
+            animate={{ opacity: i === isik ? 1 : 0 }}
+            transition={{ duration: 0.6 }}
+          />
+        ))}
+      </div>
+      <div className="kap pt-12 pb-6 md:py-16">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <h1 className="max-w-[13ch] font-gotik text-5xl font-semibold leading-[1.02] text-balance sm:text-6xl lg:text-7xl">
             {ISLETME.heroBaslik}
           </h1>
@@ -92,25 +101,19 @@ function Hero() {
           <a href="#urunler" className="dugme mt-7">
             Ürünlere göz at
           </a>
-        </div>
-        <div className="mx-auto w-full max-w-md">
-          <div className="relative">
-            <div className="hero-isik" />
-            <div className="hero-masa relative" dangerouslySetInnerHTML={{ __html: masa }} />
-          </div>
-          <div role="group" aria-label="Okuma ışığını dene" className="mt-3 flex justify-center">
-            {ISIKLAR.map((i) => (
-              <button
-                key={i.ad}
-                onClick={() => setIsik(i)}
-                aria-pressed={i === isik}
-                className="h-11 border border-kestane bg-ceviz/85 px-4 first:rounded-l-sm last:rounded-r-sm not-first:border-l-0 hover:bg-deri aria-pressed:bg-saman aria-pressed:font-bold aria-pressed:text-ceviz"
-              >
-                {i.ad}
-              </button>
-            ))}
-          </div>
-        </div>
+        </motion.div>
+      </div>
+      <div role="group" aria-label="Okuma ışığını dene" className="absolute right-5 bottom-5 z-10 flex">
+        {ISIKLAR.map((i) => (
+          <button
+            key={i.ad}
+            onClick={() => setIsik(i)}
+            aria-pressed={i === isik}
+            className="h-11 border border-kestane bg-ceviz/85 px-4 first:rounded-l-sm last:rounded-r-sm not-first:border-l-0 hover:bg-deri aria-pressed:bg-saman aria-pressed:font-bold aria-pressed:text-ceviz"
+          >
+            {i.ad}
+          </button>
+        ))}
       </div>
     </section>
   );

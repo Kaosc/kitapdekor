@@ -1,5 +1,6 @@
+import { AnimatePresence, motion } from "motion/react";
 import Adet from "./Adet";
-import Cizim from "./Cizim";
+import Gorsel from "./Gorsel";
 import { useSepet } from "../lib/sepet";
 import { KARGO } from "../data/urunler";
 import { fiyatYaz } from "../data/katalog";
@@ -8,25 +9,35 @@ export function SepetSatirlari() {
   const { satirlar, adetAyarla } = useSepet();
   return (
     <ul className="divide-y divide-deri">
-      {satirlar.map(({ sku, adet, urun, varyant, tutar }) => (
-        <li key={sku} className="flex gap-4 py-5">
-          <Cizim urun={urun} varyant={varyant} className="size-24 shrink-0 overflow-hidden rounded-sm" />
-          <div className="min-w-0 flex-1">
-            <a href={`#${sku}`} className="font-gotik text-xl font-semibold leading-tight hover:text-saman">
-              {urun.ad}
-            </a>
-            <p>{varyant.secim.join(", ")}</p>
-            <p className="text-sm text-soluk">SKU: {sku}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Adet deger={adet} enCok={varyant.stok} degistir={(a) => adetAyarla(sku, a)} etiket={`${urun.ad} adedi`} />
-              <button onClick={() => adetAyarla(sku, 0)} className="py-2 underline underline-offset-4 hover:text-saman">
-                Sil
-              </button>
-              <p className="ml-auto text-lg font-bold text-saman">{fiyatYaz(tutar)}</p>
+      <AnimatePresence initial={false}>
+        {satirlar.map(({ sku, adet, urun, varyant, tutar }) => (
+          <motion.li
+            key={sku}
+            className="overflow-hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+          >
+            <div className="flex gap-4 py-5">
+              <Gorsel varyant={varyant} sizes="6rem" className="size-24 shrink-0 rounded-sm" />
+              <div className="min-w-0 flex-1">
+                <a href={`#${sku}`} className="font-gotik text-xl font-semibold leading-tight hover:text-saman">
+                  {urun.ad}
+                </a>
+                <p>{varyant.secim.join(", ")}</p>
+                <p className="text-sm text-soluk">SKU: {sku}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Adet deger={adet} enCok={varyant.stok} degistir={(a) => adetAyarla(sku, a)} etiket={`${urun.ad} adedi`} />
+                  <button onClick={() => adetAyarla(sku, 0)} className="py-2 underline underline-offset-4 hover:text-saman">
+                    Sil
+                  </button>
+                  <p className="ml-auto text-lg font-bold text-saman">{fiyatYaz(tutar)}</p>
+                </div>
+              </div>
             </div>
-          </div>
-        </li>
-      ))}
+          </motion.li>
+        ))}
+      </AnimatePresence>
     </ul>
   );
 }
@@ -52,11 +63,11 @@ export function SepetOzeti() {
 
 export function BosSepet() {
   return (
-    <div className="py-10">
+    <motion.div className="py-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <p className="text-lg">Sepetinde ürün yok.</p>
       <a href="#urunler" className="dugme mt-4">
         Ürünlere göz at
       </a>
-    </div>
+    </motion.div>
   );
 }

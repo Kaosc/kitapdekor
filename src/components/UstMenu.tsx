@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import type { FormEvent } from "react";
 import { useSepet } from "../lib/sepet";
 import { KATEGORILER } from "../data/katalog";
@@ -45,7 +46,14 @@ export default function UstMenu({ rota, arama, setArama }: Props) {
           className="ml-auto flex h-11 items-center gap-2 rounded-sm border border-saman/60 px-4 font-bold text-saman hover:bg-raf sm:ml-0"
         >
           Sepet
-          <span className="grid h-6 min-w-6 place-items-center rounded-full bg-rubrik px-1.5 text-sm text-parsomen">{adet}</span>
+          <motion.span
+            key={adet}
+            initial={{ scale: 1.45 }}
+            animate={{ scale: 1 }}
+            className="grid h-6 min-w-6 place-items-center rounded-full bg-rubrik px-1.5 text-sm text-parsomen"
+          >
+            {adet}
+          </motion.span>
         </button>
       </div>
       <nav aria-label="Ana menü" className="bg-raf/70">

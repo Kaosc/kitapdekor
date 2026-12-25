@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import AltBilgi from "./components/AltBilgi";
 import SepetPaneli from "./components/SepetPaneli";
@@ -12,7 +13,7 @@ import Urunler from "./pages/Urunler";
 
 function sayfaBul(rota: string, arama: string, setArama: (arama: string) => void): [string | null, ReactNode] {
   const bulunan = varyantBul(rota);
-  if (bulunan) return [bulunan.urun.ad, <UrunDetay key={rota} {...bulunan} />];
+  if (bulunan) return [bulunan.urun.ad, <UrunDetay {...bulunan} />];
   if (rota === "sepet") return ["Sepet", <Sepet />];
   if (rota === "hakkimizda" || rota === "iletisim")
     return ["Hakkımızda", <Hakkimizda iletisimeGit={rota === "iletisim"} />];
@@ -26,6 +27,8 @@ export default function App() {
   const rota = useRota();
   const [arama, setArama] = useState("");
   const [baslik, sayfa] = sayfaBul(rota, arama, setArama);
+  // Kategoriler aynı sayfada süzülür; diğer adreslerde sayfa yumuşakça değişir.
+  const sayfaAnahtari = rota === "urunler" || rota.startsWith("kategori-") ? "liste" : rota;
 
   useEffect(() => {
     document.title = baslik ? `${baslik} | KitapDekor` : "KitapDekor";
@@ -34,7 +37,17 @@ export default function App() {
   return (
     <>
       <UstMenu rota={rota} arama={arama} setArama={setArama} />
-      <main>{sayfa}</main>
+      <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
+        <motion.main
+          key={sayfaAnahtari}
+          className="min-h-[75vh]"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.15 } }}
+        >
+          {sayfa}
+        </motion.main>
+      </AnimatePresence>
       <AltBilgi />
       <SepetPaneli rota={rota} />
     </>

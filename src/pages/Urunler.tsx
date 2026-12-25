@@ -1,5 +1,5 @@
-import { useState } from "react";
-import UrunKarti from "../components/UrunKarti";
+import { useEffect, useState } from "react";
+import UrunIzgarasi from "../components/UrunIzgarasi";
 import { enUygun, KATEGORILER } from "../data/katalog";
 import { URUNLER } from "../data/urunler";
 import type { KategoriId, Urun } from "../types";
@@ -22,6 +22,9 @@ const kucult = (metin: string) => metin.toLocaleLowerCase("tr-TR");
 
 export default function Urunler({ kategoriId, arama, setArama }: Props) {
   const [siralama, setSiralama] = useState<Siralama>("onerilen");
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [kategoriId]);
   const kategori = KATEGORILER.find((k) => k.id === kategoriId);
   const kelimeler = kucult(arama).split(/\s+/).filter(Boolean);
 
@@ -58,11 +61,7 @@ export default function Urunler({ kategoriId, arama, setArama }: Props) {
         </label>
       </div>
       {liste.length ? (
-        <ul className="grid gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-3">
-          {liste.map((u) => (
-            <UrunKarti key={u.sku} urun={u} />
-          ))}
-        </ul>
+        <UrunIzgarasi kartlar={liste.map((urun) => ({ urun, varyant: enUygun(urun) }))} className="gap-y-14 lg:grid-cols-3" />
       ) : (
         <div>
           <p className="text-lg">Aramana uyan ürün yok. Daha kısa bir kelime dene veya aramayı temizle.</p>

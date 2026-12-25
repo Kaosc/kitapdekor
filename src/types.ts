@@ -1,5 +1,4 @@
 export type KategoriId = "kilif" | "ayrac" | "isik";
-export type Gorunum = "on" | "kullanim" | "olcu";
 
 export interface Varyant {
   sku: string;
