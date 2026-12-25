@@ -8,7 +8,7 @@ export default function AltBilgi() {
         <div>
           <p className="font-gotik text-3xl font-semibold text-saman">{ISLETME.ad}</p>
           <p className="mt-2 max-w-xs text-soluk">
-            E-Ticaret Uygulamaları dersi için hazırlanmış kurgusal bir mağazadır. Gerçek sipariş ve ödeme alınmaz.
+            Kitabını yanından ayırmayanlar için kılıf, ayraç ve okuma ışığı.
           </p>
         </div>
         <Sutun baslik="Ürünler" baglantilar={KATEGORILER.map((k) => [`#kategori-${k.id}`, k.ad])} />

@@ -12,7 +12,7 @@ await mkdir(HEDEF, { recursive: true });
 for (const dosya of await readdir(KAYNAK)) {
   if (!dosya.endsWith(".png")) continue;
   const ad = dosya.slice(0, -4);
-  const boylar = ad.startsWith("hero-") ? [["", 1600]] : [["", 1024], ["-kucuk", 480]];
+  const boylar = ad === "hero" ? [["", 1920]] : [["", 1024], ["-kucuk", 480]];
   for (const [ek, en] of boylar) {
     const hedef = `${HEDEF}/${ad}${ek}.webp`;
     if ((await degisme(hedef)) > (await degisme(`${KAYNAK}/${dosya}`))) continue;

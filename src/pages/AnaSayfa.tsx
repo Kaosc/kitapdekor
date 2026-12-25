@@ -1,16 +1,9 @@
 import { motion } from "motion/react";
-import { useState } from "react";
 import Gorsel, { gorselYolu } from "../components/Gorsel";
 import UrunIzgarasi from "../components/UrunIzgarasi";
 import { ISLETME } from "../data/isletme";
 import { KATEGORILER, ONE_CIKANLAR, varyantAl } from "../data/katalog";
 import { URUNLER } from "../data/urunler";
-
-const ISIKLAR = [
-  { ad: "Sarı ışık", gorsel: "hero-sari" },
-  { ad: "Beyaz ışık", gorsel: "hero-beyaz" },
-  { ad: "Kapalı", gorsel: "hero-kapali" },
-];
 
 const PANEL_RENKLERI = { kilif: "bg-[#5a1c21]", ayrac: "bg-[#5c421d]", isik: "bg-[#2e3524]" };
 
@@ -73,24 +66,19 @@ export default function AnaSayfa() {
 }
 
 function Hero() {
-  const [isik, setIsik] = useState(ISIKLAR[0]);
-
   return (
     <section className="relative isolate flex flex-col overflow-hidden md:min-h-[36rem] md:justify-center">
       <div className="hero-foto relative order-last aspect-[4/3] md:absolute md:inset-0 md:-z-10 md:aspect-auto">
-        {ISIKLAR.map((i) => (
-          <motion.img
-            key={i.ad}
-            src={gorselYolu(i.gorsel)}
-            alt=""
-            width={1600}
-            height={900}
-            className="absolute inset-0 size-full object-cover object-[92%_30%]"
-            initial={false}
-            animate={{ opacity: i === isik ? 1 : 0 }}
-            transition={{ duration: 0.6 }}
-          />
-        ))}
+        <motion.img
+          src={gorselYolu("hero")}
+          alt=""
+          width={1920}
+          height={1072}
+          className="absolute inset-0 size-full object-cover object-[92%_50%]"
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2 }}
+        />
       </div>
       <div className="kap pt-12 pb-6 md:py-16">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -102,18 +90,6 @@ function Hero() {
             Ürünlere göz at
           </a>
         </motion.div>
-      </div>
-      <div role="group" aria-label="Okuma ışığını dene" className="absolute right-5 bottom-5 z-10 flex">
-        {ISIKLAR.map((i) => (
-          <button
-            key={i.ad}
-            onClick={() => setIsik(i)}
-            aria-pressed={i === isik}
-            className="h-11 border border-kestane bg-ceviz/85 px-4 first:rounded-l-sm last:rounded-r-sm not-first:border-l-0 hover:bg-deri aria-pressed:bg-saman aria-pressed:font-bold aria-pressed:text-ceviz"
-          >
-            {i.ad}
-          </button>
-        ))}
       </div>
     </section>
   );

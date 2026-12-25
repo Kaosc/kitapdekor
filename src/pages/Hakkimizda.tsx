@@ -40,7 +40,6 @@ export default function Hakkimizda({ iletisimeGit }: { iletisimeGit: boolean }) 
             </Satir>
           ))}
         </dl>
-        <p className="mt-4 text-soluk">İletişim bilgileri ve sosyal medya hesapları ders projesi için kurgulanmıştır.</p>
       </section>
     </div>
   );

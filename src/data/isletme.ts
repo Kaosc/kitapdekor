@@ -1,4 +1,4 @@
-// İşletme bilgileri. Hesaplar ve iletişim bilgileri kurgusaldır.
+// İşletme bilgileri
 export const ISLETME = {
   ad: "KitapDekor",
   heroBaslik: "Kitabın çantada ezilmesin, sayfan kaybolmasın",

@@ -15,7 +15,6 @@ export default function Sepet() {
         <p className="mt-4 text-lg">
           Sipariş numaran {siparis.no}. {siparis.adet} ürün için toplam {fiyatYaz(siparis.tutar)}.
         </p>
-        <p className="mt-2 text-soluk">Bu bir ders projesi olduğu için ödeme alınmadı ve kargo gönderilmeyecek.</p>
         <a href="#urunler" className="dugme mt-6">
           Alışverişe devam et
         </a>
