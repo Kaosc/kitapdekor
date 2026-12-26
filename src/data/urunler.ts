@@ -135,7 +135,7 @@ export const URUNLER: Urun[] = [
   },
   {
     "sku": "KD-ISK-02",
-    "ad": "Şarjlı Esnek Boyunlu Kitap Işığı",
+    "ad": "Esnek Boyunlu Kitap Işığı",
     "kategori": "isik",
     "secenekler": [
       "Gövde rengi"
