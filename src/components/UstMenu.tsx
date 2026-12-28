@@ -2,11 +2,13 @@ import { motion } from "motion/react";
 import type { FormEvent } from "react";
 import { useSepet } from "../lib/sepet";
 import { KATEGORILER } from "../data/katalog";
+import { POLITIKALAR } from "../data/politikalar";
 
 const BAGLANTILAR = [
   ["urunler", "Tüm ürünler"],
   ...KATEGORILER.map((k) => [`kategori-${k.id}`, k.ad]),
   ["hakkimizda", "Hakkımızda"],
+  [POLITIKALAR[0].id, "Politikalar"],
 ];
 
 interface Props {
@@ -17,6 +19,8 @@ interface Props {
 
 export default function UstMenu({ rota, arama, setArama }: Props) {
   const { adet, setAcik } = useSepet();
+  // Menüde tek "Politikalar" bağlantısı var; hangi politika açık olursa olsun seçili görünür.
+  const secili = POLITIKALAR.some((p) => p.id === rota) ? POLITIKALAR[0].id : rota;
 
   const ara = (e: FormEvent) => {
     e.preventDefault();
@@ -63,7 +67,7 @@ export default function UstMenu({ rota, arama, setArama }: Props) {
               <a
                 href={`#${hedef}`}
                 onClick={() => setArama("")}
-                aria-current={rota === hedef ? "page" : undefined}
+                aria-current={secili === hedef ? "page" : undefined}
                 className="block border-b-2 border-transparent py-2.5 hover:text-saman aria-[current=page]:border-saman aria-[current=page]:text-saman"
               >
                 {ad}

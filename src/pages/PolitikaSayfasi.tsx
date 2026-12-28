@@ -6,7 +6,7 @@ export default function PolitikaSayfasi({ politika }: { politika: Politika }) {
   const { id, ad, giris, bolumler, urunBilgisi } = politika;
   return (
     <div className="kap mt-10 grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-16">
-      <nav aria-label="Politikalar" className="hidden lg:sticky lg:top-36 lg:block lg:self-start">
+      <nav aria-label="Politikalar" className="lg:sticky lg:top-36 lg:self-start">
         <ul className="border-l border-deri">
           {POLITIKALAR.map((p) => (
             <li key={p.id}>
