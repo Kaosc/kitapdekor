@@ -13,8 +13,8 @@ export default function Hakkimizda({ iletisimeGit }: { iletisimeGit: boolean }) 
       <p className="aciklama mt-4 max-w-[65ch] text-xl leading-relaxed">{ISLETME.hakkimizda}</p>
       <div className="mt-12 grid gap-4 md:grid-cols-2">
         {[
-          ["Misyon", ISLETME.misyon, "bg-[#5a1c21]"],
-          ["Vizyon", ISLETME.vizyon, "bg-[#5c421d]"],
+          ["Misyon", ISLETME.misyon, "bg-[#47171b]"],
+          ["Vizyon", ISLETME.vizyon, "bg-[#46331a]"],
         ].map(([ad, metin, renk]) => (
           <section key={ad} className={`rounded-r-lg rounded-l-xs border-l-[14px] border-black/35 p-7 ${renk}`}>
             <h2 className="font-gotik text-3xl font-semibold">{ad}</h2>

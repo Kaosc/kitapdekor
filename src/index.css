@@ -32,9 +32,9 @@
 @theme {
   --font-gotik: "Grenze Gotisch", "Palatino Linotype", serif;
   --font-sans: "Alegreya", "Palatino Linotype", Georgia, serif;
-  --color-ceviz: #1c120a;
-  --color-raf: #2c1d11;
-  --color-deri: #4a301b;
+  --color-ceviz: #120d09;
+  --color-raf: #1e150e;
+  --color-deri: #38271a;
   --color-kestane: #7a5531;
   --color-parsomen: #eadcb4;
   --color-soluk: #b9a47c;
@@ -111,8 +111,8 @@
   }
   .raf-tahtasi {
     height: 14px;
-    border-top: 3px solid #8a6038;
-    background: #573820;
+    border-top: 3px solid #74512f;
+    background: #432c1a;
     box-shadow: 0 12px 14px -6px rgb(0 0 0 / 0.7);
   }
 
@@ -135,7 +135,7 @@
   }
   @media (width >= 48rem) {
     .hero-foto::after {
-      background: linear-gradient(90deg, rgb(20 12 6 / 0.8), rgb(20 12 6 / 0.45) 40%, transparent 62%),
+      background: linear-gradient(90deg, rgb(18 13 9 / 0.8), rgb(18 13 9 / 0.45) 40%, transparent 62%),
         linear-gradient(0deg, var(--color-ceviz), transparent 25%);
     }
   }
