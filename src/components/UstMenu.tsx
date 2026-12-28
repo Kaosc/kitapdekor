@@ -5,6 +5,7 @@ import { KATEGORILER } from "../data/katalog";
 import { POLITIKALAR } from "../data/politikalar";
 
 const BAGLANTILAR = [
+  ["", "Ana sayfa"],
   ["urunler", "Tüm ürünler"],
   ...KATEGORILER.map((k) => [`kategori-${k.id}`, k.ad]),
   ["hakkimizda", "Hakkımızda"],
