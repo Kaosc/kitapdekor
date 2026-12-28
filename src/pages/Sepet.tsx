@@ -41,6 +41,17 @@ export default function Sepet() {
             <button onClick={tamamla} className="dugme mt-5 w-full">
               Siparişi tamamla
             </button>
+            <p className="mt-3 text-sm text-soluk">
+              Siparişi tamamlayınca{" "}
+              <a href="#kullanim-sartlari" className="underline underline-offset-4 hover:text-saman">
+                Kullanım Şartları
+              </a>{" "}
+              ve{" "}
+              <a href="#iade-politikasi" className="underline underline-offset-4 hover:text-saman">
+                İade Politikası
+              </a>{" "}
+              geçerli olur.
+            </p>
           </div>
         </div>
       )}

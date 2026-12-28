@@ -6,6 +6,7 @@ import Gorsel, { gorselYolu } from "../components/Gorsel";
 import OlcuCizimi from "../components/OlcuCizimi";
 import UrunIzgarasi from "../components/UrunIzgarasi";
 import { enUygun, KATEGORILER } from "../data/katalog";
+import { POLITIKALAR } from "../data/politikalar";
 import { KARGO, URUNLER } from "../data/urunler";
 import { useSepet } from "../lib/sepet";
 import type { UrunVaryanti } from "../types";
@@ -180,7 +181,10 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
           <p className="mt-3 text-soluk">
             {varyant.indirimli * secilenAdet >= KARGO.ucretsizAltLimit
               ? "Bu ürünle kargo ücretsiz."
-              : `Kargo ${KARGO.ucret} TL, sepetin ${KARGO.ucretsizAltLimit} TL olursa ücretsiz.`}
+              : `Kargo ${KARGO.ucret} TL, sepetin ${KARGO.ucretsizAltLimit} TL olursa ücretsiz.`}{" "}
+            <a href="#iade-politikasi" className="underline underline-offset-4 hover:text-saman">
+              14 gün içinde iade
+            </a>
           </p>
 
           <h2 className="mt-10 font-gotik text-3xl font-semibold text-saman">Ürün açıklaması</h2>
@@ -199,6 +203,16 @@ export default function UrunDetay({ urun, varyant: ilk }: UrunVaryanti) {
               <dd className="max-w-[70ch] whitespace-pre-line">{metin}</dd>
             </div>
           ))}
+          <div className="grid gap-x-8 gap-y-1 border-b border-deri py-4 sm:grid-cols-[13rem_1fr]">
+            <dt className="font-bold text-saman">Ayrıntılar</dt>
+            <dd className="flex flex-wrap gap-x-6 gap-y-1">
+              {POLITIKALAR.filter((p) => p.urunBilgisi).map((p) => (
+                <a key={p.id} href={`#${p.id}`} className="underline underline-offset-4 hover:text-saman">
+                  {p.ad}
+                </a>
+              ))}
+            </dd>
+          </div>
         </dl>
       </section>
 

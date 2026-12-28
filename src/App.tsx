@@ -4,9 +4,11 @@ import AltBilgi from "./components/AltBilgi";
 import SepetPaneli from "./components/SepetPaneli";
 import UstMenu from "./components/UstMenu";
 import { KATEGORILER, varyantBul } from "./data/katalog";
+import { POLITIKALAR } from "./data/politikalar";
 import { useRota } from "./lib/rota";
 import AnaSayfa from "./pages/AnaSayfa";
 import Hakkimizda from "./pages/Hakkimizda";
+import PolitikaSayfasi from "./pages/PolitikaSayfasi";
 import Sepet from "./pages/Sepet";
 import UrunDetay from "./pages/UrunDetay";
 import Urunler from "./pages/Urunler";
@@ -17,6 +19,8 @@ function sayfaBul(rota: string, arama: string, setArama: (arama: string) => void
   if (rota === "sepet") return ["Sepet", <Sepet />];
   if (rota === "hakkimizda" || rota === "iletisim")
     return ["Hakkımızda", <Hakkimizda iletisimeGit={rota === "iletisim"} />];
+  const politika = POLITIKALAR.find((p) => p.id === rota);
+  if (politika) return [politika.ad, <PolitikaSayfasi politika={politika} />];
   const kategori = KATEGORILER.find((k) => rota === `kategori-${k.id}`);
   if (kategori || rota === "urunler")
     return [kategori?.ad ?? "Tüm ürünler", <Urunler kategoriId={kategori?.id} arama={arama} setArama={setArama} />];
